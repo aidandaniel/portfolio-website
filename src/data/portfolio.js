@@ -7,7 +7,7 @@ export const profile = {
   portrait: publicAsset('hero-slide-coastal.png'),
   headerImage: publicAsset('aidan-header-background.png'),
   summary:
-    'I enjoying hiking through nature, rock climbing and everything adventurous in between. ',
+    'I enjoy hiking through nature, rock climbing and everything adventurous in between.',
   links: [
     { label: 'About', href: '#about', icon: '01' },
     { label: 'Employment', href: '#employment', icon: '02' },
@@ -71,6 +71,23 @@ export const interests = [
 ];
 
 export const catalogVolumes = [
+  {
+    title: 'IoT Lighthouse',
+    creator: 'Hackathon / 2nd Place',
+    shelf: 'Flutter / Dart / Atsign',
+    description:
+      'A Flutter security console and Dart agent fleet for protecting telecom signaling devices across Diameter and SS7 networks — encrypted identity, telemetry, and threat response without a central app backend.',
+    chapters: [
+      'Won 2nd place at the Atsign Platform hackathon for IoT Lighthouse.',
+      'Built a Flutter Security Management Console with Atsign auth, device import, protection toggles, telemetry, and alert views.',
+      'Shipped Dart agents for Device Protection Service, Threat Monitor, and a synthetic signaling-device simulator using encrypted AtKeys.',
+    ],
+    tech: ['Flutter', 'Dart', 'Atsign', 'IoT', 'Security'],
+    accent: 'lighthouse',
+    link: 'https://github.com/aidandaniel/Iot-lighthouse',
+    image: publicAsset('iot-lighthouse.png'),
+    imageAlt: 'IoT Lighthouse security console landing page',
+  },
   {
     title: 'Fitness Logbook',
     creator: 'AI Hackathon / 3rd Place',
