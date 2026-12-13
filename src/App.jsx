@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { catalogVolumes, contact, experiences, heroSlides, interests, profile, sideNav } from './data/portfolio';
+import CatalogLayout from './components/CatalogLayout';
+import { catalogVolumes, contact, experiences, heroSlides, interests, profile } from './data/portfolio';
 
 function playBookOpenSound(audioContextRef) {
   const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -69,27 +70,6 @@ function BirdField() {
         <span key={index} />
       ))}
     </div>
-  );
-}
-
-function VolumeSidebar() {
-  return (
-    <aside className="volume-sidebar" aria-label="Site navigation">
-      <a className="volume-sidebar__brand" href={import.meta.env.BASE_URL}>
-        <span className="volume-sidebar__sigil">AD</span>
-        <span className="volume-sidebar__name">{profile.name}</span>
-      </a>
-      <p className="volume-sidebar__title">{profile.title}</p>
-
-      <nav className="volume-sidebar__nav">
-        {sideNav.map((item) => (
-          <a key={item.href} href={item.href}>
-            <span className="volume-sidebar__index">{item.shortLabel}</span>
-            <span className="volume-sidebar__label">{item.label}</span>
-          </a>
-        ))}
-      </nav>
-    </aside>
   );
 }
 
@@ -167,24 +147,18 @@ function HeroCatalog() {
 function AboutMe() {
   return (
     <section id="about" className="about-section" aria-labelledby="about-title">
-      <div className="section-heading">
-        <p className="section-kicker">Volume 01 / Character Notes</p>
-        <h2 id="about-title">About Me</h2>
-      </div>
-
       <div className="about-panel">
-        <div>
-          <p className="section-kicker">Profile</p>
+        <div className="about-panel__intro">
+          <h2 id="about-title">About Me</h2>
           <p>
-            I am Aidan Decker, a software developer focused on building practical systems across web apps, AI tooling,
-            robotics workflows, and infrastructure. This portfolio is arranged like a manga catalog: personal notes first,
-            work chapters second, then project volumes on the shelf.
+            I am {profile.name}, a software developer focused on building practical systems across web apps, AI tooling,
+            robotics workflows, and infrastructure.
           </p>
         </div>
 
-        <div>
-          <p className="section-kicker">Interests</p>
-          <ul className="interest-list">
+        <div className="about-panel__interests">
+          <h3>Interests</h3>
+          <ul>
             {interests.map((interest) => (
               <li key={interest}>{interest}</li>
             ))}
@@ -204,19 +178,20 @@ function EmploymentGlossary() {
       </div>
 
       <ol className="glossary-list">
-        {experiences.map((experience, index) => (
+        {experiences.map((experience) => (
           <li className="glossary-entry" key={`${experience.role}-${experience.institution}`}>
-            <span className="glossary-entry__number">{String(index + 1).padStart(2, '0')}</span>
-            <div>
-              <p className="section-kicker">{experience.date}</p>
-              <h3>{experience.role}</h3>
-              <strong>{experience.institution}</strong>
-              <ul>
-                {experience.details.map((detail) => (
-                  <li key={detail}>{detail}</li>
-                ))}
-              </ul>
-            </div>
+            <header className="glossary-entry__header">
+              <div>
+                <h3>{experience.role}</h3>
+                <p className="glossary-entry__institution">{experience.institution}</p>
+              </div>
+              <p className="glossary-entry__date">{experience.date}</p>
+            </header>
+            <ul>
+              {experience.details.map((detail) => (
+                <li key={detail}>{detail}</li>
+              ))}
+            </ul>
           </li>
         ))}
       </ol>
@@ -224,50 +199,43 @@ function EmploymentGlossary() {
   );
 }
 
-function ProjectCover({ volume }) {
+function ProjectImage({ volume }) {
   const [hasImageError, setHasImageError] = useState(false);
 
   if (!volume.image || hasImageError) {
-    return <div className="cover-ink" aria-label={`${volume.title} ink cover`} role="img" />;
+    return <p className="book-reader__image-note">Project image unavailable.</p>;
   }
 
   return <img src={volume.image} alt={volume.imageAlt || `${volume.title} project preview`} onError={() => setHasImageError(true)} />;
 }
 
-function VolumeCard({ volume, index, onOpen }) {
-  return (
-    <button className={`volume-card volume-card--${index % 3}`} type="button" onClick={() => onOpen(index)}>
-      <div className="volume-card__spine">
-        <span>{String(index + 1).padStart(2, '0')}</span>
-        <span>{volume.accent}</span>
-      </div>
-      <div className="volume-card__cover">
-        <ProjectCover volume={volume} />
-      </div>
-      <div className="volume-card__body">
-        <p>{volume.shelf}</p>
-        <h2>{volume.title}</h2>
-        <span>{volume.creator}</span>
-        <small>{volume.description}</small>
-      </div>
-    </button>
-  );
-}
-
-function MangaShelf({ onOpen }) {
+function ProjectShelf({ activeIndex, onOpen, children }) {
   return (
     <section id="shelf" className="shelf-section" aria-labelledby="shelf-title">
-      <div className="section-heading">
-        <p className="section-kicker">Catalog Row 01</p>
+      <header className="project-shelf-heading">
         <h2 id="shelf-title">Project Volumes</h2>
-        <p>Click a volume to open the project book. Each chapter jumps to a different project in the collection.</p>
-      </div>
+        <p>Select a spine to view the project.</p>
+      </header>
 
-      <div className="shelf-rail">
-        {catalogVolumes.map((volume, index) => (
-          <VolumeCard key={volume.title} volume={volume} index={index} onOpen={onOpen} />
-        ))}
+      <div className="project-shelf">
+        <div className="project-shelf__scroll">
+          <div className="project-shelf__row" role="group" aria-label="Project books">
+            {catalogVolumes.map((volume, index) => (
+              <button
+                key={volume.title}
+                className="project-spine"
+                type="button"
+                aria-expanded={activeIndex === index}
+                aria-controls={activeIndex !== null ? 'project-book' : undefined}
+                onClick={(event) => onOpen(index, event.currentTarget)}
+              >
+                <span className="project-spine__title">{volume.title}</span>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
+      {children}
     </section>
   );
 }
@@ -276,57 +244,47 @@ function ProjectBook({ activeIndex, bookRef, onSelect, onClose }) {
   const activeVolume = catalogVolumes[activeIndex];
 
   return (
-    <section ref={bookRef} className="book-reader" aria-labelledby="book-title">
-      <div className="book-reader__header">
-        <p className="section-kicker">Opened Volume / Chapter {String(activeIndex + 1).padStart(2, '0')}</p>
-        <button type="button" onClick={onClose}>
-          Close Book
-        </button>
-      </div>
-
-      <div className="open-book">
-        <div className="book-page book-page--left">
-          <div className="book-project-image">
-            <ProjectCover volume={activeVolume} />
-          </div>
-          <p className="section-kicker">{activeVolume.shelf}</p>
+    <section id="project-book" ref={bookRef} className="book-reader" aria-labelledby="book-title" tabIndex={-1}>
+      <header className="book-reader__header">
+        <div>
           <h2 id="book-title">{activeVolume.title}</h2>
-          <strong>{activeVolume.creator}</strong>
+          <p>{activeVolume.creator}</p>
+        </div>
+        <button type="button" onClick={onClose}>Close</button>
+      </header>
+
+      <div className="book-reader__body">
+        <div className="book-reader__copy">
           <p>{activeVolume.description}</p>
-          <div className="book-tech">
-            {activeVolume.tech.map((tech) => (
-              <span key={tech}>{tech}</span>
+          <ul className="book-reader__highlights">
+            {activeVolume.chapters.map((chapter) => (
+              <li key={chapter}>{chapter}</li>
             ))}
-          </div>
+          </ul>
+          <p className="book-reader__tech"><strong>Tools</strong> {activeVolume.tech.join(', ')}</p>
           {activeVolume.link && activeVolume.link !== '#' ? (
             <a href={activeVolume.link} target="_blank" rel="noopener noreferrer">
-              Read Source
+              View source code
             </a>
           ) : null}
         </div>
 
-        <div className="book-page book-page--right">
-          <p className="section-kicker">Chapter Index</p>
-          <div className="chapter-tabs" role="tablist" aria-label="Project chapters">
-            {catalogVolumes.map((volume, index) => (
-              <button
-                key={volume.title}
-                className={activeIndex === index ? 'active' : ''}
-                type="button"
-                onClick={() => onSelect(index)}
-              >
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                {volume.title}
-              </button>
-            ))}
-          </div>
-
-          <ol className="chapter-pages">
-            {activeVolume.chapters.map((chapter) => (
-              <li key={chapter}>{chapter}</li>
-            ))}
-          </ol>
+        <div className="book-reader__image">
+          <ProjectImage key={activeVolume.title} volume={activeVolume} />
         </div>
+      </div>
+
+      <div className="book-reader__projects" role="group" aria-label="Browse projects">
+        {catalogVolumes.map((volume, index) => (
+          <button
+            key={volume.title}
+            type="button"
+            aria-current={activeIndex === index ? 'true' : undefined}
+            onClick={() => onSelect(index)}
+          >
+            {volume.title}
+          </button>
+        ))}
       </div>
     </section>
   );
@@ -364,12 +322,24 @@ function App() {
   const [openProjectIndex, setOpenProjectIndex] = useState(null);
   const [scrollRequest, setScrollRequest] = useState(0);
   const bookRef = useRef(null);
+  const openSpineRef = useRef(null);
   const audioContextRef = useRef(null);
 
-  function handleOpenProject(index) {
+  function handleOpenProject(index, spine) {
+    openSpineRef.current = spine;
     playBookOpenSound(audioContextRef);
+    handleSelectProject(index);
+  }
+
+  function handleSelectProject(index) {
     setOpenProjectIndex(index);
     setScrollRequest((request) => request + 1);
+  }
+
+  function handleCloseProject() {
+    setOpenProjectIndex(null);
+    openSpineRef.current?.focus({ preventScroll: true });
+    openSpineRef.current?.scrollIntoView({ behavior: 'instant', block: 'center', inline: 'nearest' });
   }
 
   useEffect(() => {
@@ -378,35 +348,31 @@ function App() {
     }
 
     const frame = window.requestAnimationFrame(() => {
-      bookRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      bookRef.current?.focus({ preventScroll: true });
+      bookRef.current?.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
     });
 
     return () => window.cancelAnimationFrame(frame);
   }, [scrollRequest]);
 
   return (
-    <>
-      <div className="reference-bg" aria-hidden="true" />
-      <div className="ink-wash" aria-hidden="true" />
-      <div className="catalog-layout">
-        <VolumeSidebar />
-        <main className="catalog-page">
-          <HeroCatalog />
-          <AboutMe />
-          <EmploymentGlossary />
-          <MangaShelf onOpen={handleOpenProject} />
-          {openProjectIndex !== null ? (
-            <ProjectBook
-              activeIndex={openProjectIndex}
-              bookRef={bookRef}
-              onSelect={setOpenProjectIndex}
-              onClose={() => setOpenProjectIndex(null)}
-            />
-          ) : null}
-          <ContactSection />
-        </main>
-      </div>
-    </>
+    <CatalogLayout>
+      <HeroCatalog />
+      <AboutMe />
+      <EmploymentGlossary />
+      <ProjectShelf activeIndex={openProjectIndex} onOpen={handleOpenProject}>
+        {openProjectIndex !== null ? (
+          <ProjectBook
+            activeIndex={openProjectIndex}
+            bookRef={bookRef}
+            onSelect={handleSelectProject}
+            onClose={handleCloseProject}
+          />
+        ) : null}
+      </ProjectShelf>
+      <ContactSection />
+    </CatalogLayout>
   );
 }
 

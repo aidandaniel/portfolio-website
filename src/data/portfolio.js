@@ -11,7 +11,7 @@ export const profile = {
   links: [
     { label: 'About', href: '#about', icon: '01' },
     { label: 'Employment', href: '#employment', icon: '02' },
-    { label: 'Shelf', href: '#shelf', icon: '03' },
+    { label: 'Projects', href: '#shelf', icon: '03' },
   ],
 };
 
@@ -50,31 +50,32 @@ export const socialLinks = [
     shortLabel: '02',
   },
   {
-    label: 'Shelf',
+    label: 'Projects',
     href: '#shelf',
     shortLabel: '03',
   },
 ];
+
+export const blogLink = { label: 'What I’ve Been Up To', href: publicAsset('blog/'), shortLabel: '05' };
 
 export const sideNav = [
   { label: 'About Me', href: '#about', shortLabel: '01' },
   { label: 'Employment', href: '#employment', shortLabel: '02' },
   { label: 'Projects', href: '#shelf', shortLabel: '03' },
   { label: 'Contact', href: '#contact', shortLabel: '04' },
+  blogLink,
 ];
 
 export const interests = [
-  'Building full-stack tools that feel fast, useful, and polished.',
   'Machine learning, computer vision, robotics, and applied AI systems.',
   'Self-hosting, dashboards, containers, and practical infrastructure.',
-  'Manga-inspired visual design, stark monochrome layouts, and quiet cinematic interfaces.',
+  'I like to tinker with benchmarking and home lab stuff.',
 ];
 
 export const catalogVolumes = [
   {
     title: 'IoT Lighthouse',
     creator: 'Hackathon / 2nd Place',
-    shelf: 'Flutter / Dart / Atsign',
     description:
       'A Flutter security console and Dart agent fleet for protecting telecom signaling devices across Diameter and SS7 networks — encrypted identity, telemetry, and threat response without a central app backend.',
     chapters: [
@@ -83,7 +84,6 @@ export const catalogVolumes = [
       'Shipped Dart agents for Device Protection Service, Threat Monitor, and a synthetic signaling-device simulator using encrypted AtKeys.',
     ],
     tech: ['Flutter', 'Dart', 'Atsign', 'IoT', 'Security'],
-    accent: 'lighthouse',
     link: 'https://github.com/aidandaniel/Iot-lighthouse',
     image: publicAsset('iot-lighthouse.png'),
     imageAlt: 'IoT Lighthouse security console landing page',
@@ -91,7 +91,6 @@ export const catalogVolumes = [
   {
     title: 'Fitness Logbook',
     creator: 'AI Hackathon / 3rd Place',
-    shelf: 'React / TypeScript / Vite',
     description: 'A fast-built full-stack training logbook shipped during an AI build-off, with auth, workout flows, goals, PRs, schedules, and settings.',
     chapters: [
       'Won 3rd place among 120 competitors in the InsForge-sponsored AI Build-Off Hackathon 2025.',
@@ -99,7 +98,6 @@ export const catalogVolumes = [
       'Implemented authentication, two-step verification, workout templates, logs, goals, photos, and settings flows.',
     ],
     tech: ['React', 'TypeScript', 'Vite', 'InsForge', 'PostgreSQL'],
-    accent: 'build-off',
     link: '#',
     image: publicAsset('Fitnesslogbook.png'),
     imageAlt: 'Fitness Logbook dashboard',
@@ -107,15 +105,13 @@ export const catalogVolumes = [
   {
     title: 'LiDAR Terrain',
     creator: 'Robot Navigation Sim',
-    shelf: 'Python / Open3D / Robotics',
-    description: 'A 3D reconstruction and traversability pipeline for Antarctic LiDAR terrain, shaped here like a field report volume from the shelf.',
+    description: 'A 3D reconstruction and traversability pipeline for Antarctic LiDAR terrain.',
     chapters: [
       'Engineered an automated 3D data pipeline in Python using Open3D for Antarctic LiDAR surveys.',
       'Reduced point density by 81.2% with voxel-grid decimation and reconstructed smooth surfaces with Poisson reconstruction.',
       'Mapped terrain inclines with vector calculus to identify no-go hazards for robot navigation.',
     ],
     tech: ['Python', 'Open3D', 'Laspy', 'NumPy', 'LiDAR', 'Robotics'],
-    accent: 'terrain',
     link: 'https://github.com/aidandaniel/LiDARToMesh',
     image: publicAsset('b4andafter.png'),
     imageAlt: 'LiDAR terrain reconstruction before and after comparison',
@@ -123,15 +119,13 @@ export const catalogVolumes = [
   {
     title: 'Minecraft Server',
     creator: 'Containerized Monitoring',
-    shelf: 'Docker / Grafana / Prometheus',
-    description: 'A home-server infrastructure volume: containers, dashboards, metrics, and a practical deployment story.',
+    description: 'A containerized Minecraft server with live dashboards for hardware and container metrics.',
     chapters: [
       'Deployed a Minecraft Java server with Docker images and Docker Compose for 10+ users.',
       'Reduced setup time by 75% with repeatable containerized configuration.',
       'Built real-time hardware and container monitoring dashboards using Grafana, Prometheus, PromQL, and cAdvisor.',
     ],
     tech: ['Docker', 'Docker Compose', 'Grafana', 'Prometheus', 'PowerShell'],
-    accent: 'server room',
     link: 'https://github.com/aidandaniel/Minecraft-Server',
     image: publicAsset('dashboardGarfana.jfif'),
     imageAlt: 'Grafana dashboard for containerized Minecraft server',
@@ -139,15 +133,13 @@ export const catalogVolumes = [
   {
     title: 'Financial Education',
     creator: 'IBM AI Learning Lab',
-    shelf: 'Supabase / Spring Boot / Agents',
-    description: 'A platform chapter about financial learning, secure backend flows, personalized learning, and multi-agent routing.',
+    description: 'A financial education platform with secure authentication, personalized learning, and a multi-agent system that routes questions to specialist agents.',
     chapters: [
       'Built a full-stack financial education platform using Supabase, Spring Boot, and PostgreSQL.',
       'Designed a hierarchical multi-agent system that routes each request to the best specialist agent.',
       'Added guardrail-aware orchestration for advice boundaries, refusal logic, and escalation paths.',
     ],
     tech: ['Supabase', 'Spring Boot', 'PostgreSQL', 'watsonx', 'RAG'],
-    accent: 'agents',
     image: publicAsset('finsight-financial-education.png'),
     imageAlt: 'FinSight multi-agent financial education workspace',
   },
@@ -193,7 +185,6 @@ export const contact = {
   links: [
     { label: 'aidandecker264@gmail.com', href: 'mailto:aidandecker264@gmail.com', icon: '@' },
     { label: 'adanield@mun.ca', href: 'mailto:adanield@mun.ca', icon: '@' },
-    { label: '+1 (709) 330-2130', href: 'tel:+17093302130', icon: 'tel' },
     {
       label: 'Aidan Daniel Decker',
       href: 'https://www.linkedin.com/in/aidan-daniel-decker23/',
