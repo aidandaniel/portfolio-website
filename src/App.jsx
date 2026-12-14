@@ -173,7 +173,7 @@ function EmploymentGlossary() {
   return (
     <section id="employment" className="employment-section" aria-labelledby="employment-title">
       <div className="section-heading">
-        <p className="section-kicker">Volume 02 / Employment Glossary</p>
+        <p className="section-kicker">Volume 02</p>
         <h2 id="employment-title">Employment Chapters</h2>
       </div>
 
