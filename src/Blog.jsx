@@ -1,8 +1,8 @@
+import { cs2FramePacing } from './blog/cs2FramePacing';
 import CatalogLayout from './components/CatalogLayout';
 import { blogLink } from './data/portfolio';
 
-// List posts newest first. Each post has a slug, title, ISO date, and an array of paragraphs.
-const posts = [];
+const posts = [cs2FramePacing];
 const postDateFormat = new Intl.DateTimeFormat('en-CA', { dateStyle: 'long', timeZone: 'UTC' });
 
 function Blog() {
@@ -14,19 +14,19 @@ function Blog() {
           <p>Notes on projects, benchmarking, and home lab experiments.</p>
         </header>
 
-        {posts.length === 0 ? (
-          <p className="blog-page__empty">No posts yet.</p>
-        ) : (
-          <div className="blog-page__posts">
-            {posts.map(({ slug, title, date, paragraphs }) => (
-              <article id={slug} key={slug}>
+        <div className="blog-page__posts">
+          {posts.map(({ slug, title, date, Content }) => (
+            <article id={slug} key={slug} className="blog-post" aria-labelledby={`${slug}-title`}>
+              <details open>
+                <summary className="blog-post__summary">
+                  <h2 id={`${slug}-title`}>{title}</h2>
+                </summary>
                 <time dateTime={date}>{postDateFormat.format(new Date(date))}</time>
-                <h2>{title}</h2>
-                {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-              </article>
-            ))}
-          </div>
-        )}
+                <Content />
+              </details>
+            </article>
+          ))}
+        </div>
       </section>
     </CatalogLayout>
   );
